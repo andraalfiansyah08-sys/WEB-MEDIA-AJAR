@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Learner | Andra Alfiansyah</title>
+
+<style>
+:root {
+  --ink:#20304a;
+  --blue:#4f7cff;
+  --bg:#f5f8ff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:system-ui,Segoe UI,sans-serif;
+  color:var(--ink);
+  background:radial-gradient(circle at 10% 5%,#fff1c9,transparent 25%),
+  radial-gradient(circle at 90% 15%,#d9f7ef,transparent 27%),var(--bg);
+}
+header {
+  padding:24px 18px;
+  text-align:center;
+  background:#ffffffc9;
+  border-bottom:2px solid #e7edff;
+}
+.logo {
+  font-size:clamp(2rem,6vw,3.2rem);
+  font-weight:900;
+  color:#4568e8;
+}
+.logo span { color:#ff9f43; }
+main { max-width:1050px;margin:24px auto;padding:0 16px; }
+.welcome,.panel,.quizbox {
+  background:white;
+  border-radius:24px;
+  padding:22px;
+  border:2px solid #e8edff;
+  margin:22px 0;
+}
+.welcome { border:3px solid #e5ebff; }
+button {
+  font:inherit;
+  border:0;
+  border-radius:15px;
+  padding:12px 16px;
+  cursor:pointer;
+  font-weight:750;
+  background:var(--blue);
+  color:white;
+  margin:4px;
+}
+button:hover { transform:translateY(-2px); }
+.secondary { background:#eaf0ff;color:#2742a5; }
+.green { background:#18a77a; }
+.themes,.controls,.quiz-options {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.theme { flex:1;min-width:140px;min-height:90px; }
+.school { background:#ffb84d; }
+.home { background:#ec78ad; }
+.environment { background:#30b88b; }
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
+}
+.word {
+  background:#f5f7ff;
+  border-radius:20px;
+  padding:17px;
+  border:2px solid #e5eaff;
+}
+.emoji { font-size:2.5rem; }
+.translation { color:#52627c; }
+.example { font-style:italic;min-height:45px; }
+.quizbox { background:#fff8dc;border-color:#ffe59a; }
+.quiz-options button {
+  background:white;color:#293c60;
+  border:2px solid #e7ebf5;
+  flex:1;min-width:130px;
+}
+.correct { background:#d4f8e9!important; }
+.wrong { background:#ffe0e0!important; }
+.score { font-weight:900;color:#3658d8; }
+.footer { text-align:center;padding:25px;color:#61708a; }
+input {
+  border:2px solid #dce5ff;
+  border-radius:12px;padding:12px;
+  margin:5px;
+}
+@media(max-width:600px) {
+  main { padding:0 12px; }
+  .theme { min-width:100%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌟 English <span>Learner</span></div>
+  <p><b>Vocabulary Adventure!</b></p>
+  <p>Learn useful English words, listen, and play!</p>
+</header>
+
+<main>
+
+<div class="welcome">
+  <h2>Hi, English Explorer! 👋</h2>
+  <p>Explore new words, listen to pronunciation, and try the quiz.</p>
+  <button class="green" onclick="speak('Welcome to English Learner!')">
+    🔊 Hear Welcome
+  </button>
+  <button class="secondary" onclick="stopSpeech()">🔇 Stop Voice</button>
+</div>
+
+<section>
+<h2>🗺️ Choose Your Topic</h2>
+<div class="themes">
+<button class="theme school" onclick="showTopic('school')">🏫 School</button>
+<button class="theme home" onclick="showTopic('home')">🏠 Home</button>
+<button class="theme environment" onclick="showTopic('environment')">🌳 Environment</button>
+</div>
+</section>
+
+<section class="panel">
+<h2 id="topicTitle">School Vocabulary</h2>
+<p>Tap the speaker to hear a word!</p>
+<div id="cards" class="cards"></div>
+</section>
+
+<section class="panel">
+<h2>🧑‍🎓 Student Identity</h2>
+<label>Name:
+<input id="studentName" placeholder="Enter your name">
+</label>
+<label>Class:
+<input id="studentClass" placeholder="Example: VII A">
+</label>
+<button class="green" onclick="startQuiz()">Start Quiz 🚀</button>
+</section>
+
+<section class="quizbox" id="quizSection">
+<h2>🎯 Vocabulary Quiz</h2>
+<p id="studentBadge">Enter your name and class first.</p>
+<p id="question"></p>
+<div id="options" class="quiz-options"></div>
+<div id="feedback"></div>
+<p class="score">⭐ Score: <span id="score">0</span></p>
+<button onclick="nextQuestion()">Next ➜</button>
+<button class="secondary" onclick="resetQuiz()">Restart</button>
+<button class="secondary" onclick="speakQuestion()">🔊 Listen</button>
+</section>
+
+<section class="panel">
+<h2>📖 More English Lessons</h2>
+<div class="cards">
+
+<article class="word">
+<div class="emoji">👋</div>
+<h3>Greetings</h3>
+<p>Hello = Halo</p>
+<p>Good morning = Selamat pagi</p>
+<p>How are you? = Apa kabar?</p>
+<button onclick="speak('Hello. Good morning. How are you?')">🔊 Listen</button>
+</article>
+
+<article class="word">
+<div class="emoji">🔢</div>
+<h3>Numbers</h3>
+<p>One, two, three, four, five, six, seven, eight, nine, ten.</p>
+<button onclick="speak('One two three four five six seven eight nine ten')">🔊 Listen</button>
+</article>
+
+<article class="word">
+<div class="emoji">🎨</div>
+<h3>Colors</h3>
+<p>Red = Merah</p>
+<p>Blue = Biru</p>
+<p>Yellow = Kuning</p>
+<p>Green = Hijau</p>
+<button onclick="speak('Red, blue, yellow, green, black, white')">🔊 Listen</button>
+</article>
+
+<article class="word">
+<div class="emoji">🐾</div>
+<h3>Animals</h3>
+<p>Cat = Kucing</p>
+<p>Dog = Anjing</p>
+<p>Bird = Burung</p>
+<p>Fish = Ikan</p>
+<button onclick="speak('Cat, dog, bird, fish, rabbit, cow')">🔊 Listen</button>
+</article>
+
+<article class="word">
+<div class="emoji">🍎</div>
+<h3>Food & Drinks</h3>
+<p>Rice = Nasi</p>
+<p>Bread = Roti</p>
+<p>Egg = Telur</p>
+<p>Milk = Susu</p>
+<button onclick="speak('Rice, bread, egg, apple, milk, water')">🔊 Listen</button>
+</article>
+
+<article class="word">
+<div class="emoji">🏃</div>
+<h3>Daily Activities</h3>
+<p>Wake up = Bangun</p>
+<p>Eat = Makan</p>
+<p>Study = Belajar</p>
+<p>Sleep = Tidur</p>
+<button onclick="speak('Wake up, eat, study, play, sleep, read')">🔊 Listen</button>
+</article>
+
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+Made by <b>Andra Alfiansyah</b> · English Learner
+</footer>
+
+<script>
+const data = {
+school:[
+["classroom","ruang kelas","🏫","We study in the classroom."],
+["book","buku","📘","I read a book every day."],
+["pencil","pensil","✏️","This is my pencil."],
+["teacher","guru","🧑‍🏫","Our teacher is kind."],
+["library","perpustakaan","📚","I read in the library."],
+["desk","meja belajar","🪑","My desk is clean."],
+["chair","kursi","💺","Please sit on the chair."],
+["whiteboard","papan tulis","⬜","The teacher writes on the whiteboard."],
+["eraser","penghapus","🧽","I need an eraser."],
+["ruler","penggaris","📏","This ruler is long."],
+["bag","tas","🎒","My bag is blue."],
+["notebook","buku catatan","📓","Write it in your notebook."],
+["student","siswa","🧑‍🎓","I am a student."],
+["computer","komputer","💻","We use a computer in class."],
+["lesson","pelajaran","📖","Today's lesson is fun."],
+["exam","ujian","📝","We have an English exam."],
+["homework","PR","📒","I do my homework after school."],
+["dictionary","kamus","📕","I use a dictionary."],
+["calculator","kalkulator","🧮","A calculator helps me."],
+["uniform","seragam","👔","We wear a school uniform."],
+["canteen","kantin","🍱","I buy lunch at the canteen."],
+["playground","lapangan bermain","🛝","Children play in the playground."],
+["clock","jam","🕒","The clock is on the wall."],
+["map","peta","🗺️","Look at the map."]
+],
+home:[
+["kitchen","dapur","🍳","Mom is in the kitchen."],
+["bedroom","kamar tidur","🛏️","My bedroom is tidy."],
+["table","meja","🪑","The cup is on the table."],
+["window","jendela","🪟","Please open the window."],
+["door","pintu","🚪","Close the door, please."],
+["bathroom","kamar mandi","🚿","The bathroom is upstairs."],
+["living room","ruang keluarga","🛋️","We watch TV in the living room."],
+["roof","atap","🏠","The roof is red."],
+["wall","dinding","🧱","There is a picture on the wall."],
+["floor","lantai","🪵","Please sweep the floor."],
+["mirror","cermin","🪞","I look in the mirror."],
+["bed","tempat tidur","🛏️","I make my bed."],
+["lamp","lampu","💡","Turn on the lamp."],
+["refrigerator","lemari es","🧊","Milk is in the refrigerator."],
+["plate","piring","🍽️","Put the plate on the table."],
+["spoon","sendok","🥄","I eat soup with a spoon."],
+["fork","garpu","🍴","I use a fork to eat."],
+["knife","pisau","🔪","The knife is in the drawer."],
+["cup","cangkir","☕","This is my cup."],
+["bottle","botol","🍼","Fill the bottle with water."],
+["soap","sabun","🧼","Wash your hands with soap."],
+["towel","handuk","🧻","I use a towel."],
+["stairs","tangga","🪜","Go up the stairs carefully."],
+["curtain","tirai","🪟","The curtains are yellow."],
+["pillow","bantal","🛌","My pillow is soft."]
+],
+environment:[
+["tree","pohon","🌳","There is a tree near school."],
+["river","sungai","🏞️","The river is clean."],
+["garden","taman","🌷","We play in the garden."],
+["road","jalan","🛣️","Be careful crossing the road."],
+["flower","bunga","🌼","The flower is beautiful."],
+["mountain","gunung","⛰️","The mountain is very high."],
+["beach","pantai","🏖️","We visit the beach."],
+["forest","hutan","🌲","Animals live in the forest."],
+["leaf","daun","🍃","A green leaf fell down."],
+["soil","tanah","🟫","Plants grow in soil."],
+["sun","matahari","☀️","The sun is shining."],
+["cloud","awan","☁️","A cloud is in the sky."],
+["rain","hujan","🌧️","Rain helps plants grow."],
+["air","udara","💨","Clean air is important."],
+["trash","sampah","🗑️","Put trash in the bin."],
+["recycle","mendaur ulang","♻️","We recycle plastic bottles."],
+["wildlife","satwa liar","🦋","We should protect wildlife."],
+["pollution","polusi","🏭","Pollution harms our environment."],
+["plastic","plastik","🥤","Use less plastic."],
+["clean","bersih","🧹","Keep our classroom clean."],
+["dirty","kotor","🟤","Do not make the river dirty."],
+["plant","tanaman","🪴","I plant flowers in the garden."],
+["animal","hewan","🐾","Animals need food and water."],
+["waterfall","air terjun","💦","The waterfall is amazing."],
+["ocean","samudra","🌊","The ocean is very large."]
+]
+};
+
+let topic="school", score=0, qIndex=0, quizItems=[], quizStarted=false;
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("Audio is not supported in this browser.");return;
+ }
+ speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(text);
+ u.lang="en-US";u.rate=.88;
+ speechSynthesis.speak(u);
+}
+function stopSpeech(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+function showTopic(t){
+ topic=t;
+ document.getElementById("topicTitle").textContent=t+" vocabulary";
+ document.getElementById("cards").innerHTML=data[t].map(x=>`
+ <article class="word">
+ <div class="emoji">${x[2]}</div>
+ <h3>${x[0]}</h3>
+ <div class="translation">${x[1]}</div>
+ <p class="example">${x[3]}</p>
+ <button onclick="speak('${x[0]}')">🔊 Word</button>
+ <button class="secondary" onclick="speak('${x[3]}')">🗣 Sentence</button>
+ </article>`).join("");
+ buildQuiz();
+}
+function buildQuiz(){
+ quizItems=Object.values(data).flat().sort(()=>Math.random()-.5);
+ qIndex=0;renderQuestion();
+}
+function renderQuestion(){
+ let item=quizItems[qIndex%quizItems.length];
+ document.getElementById("question").textContent=
+ "What is the English word for “"+item[1]+"”?";
+ let pool=[item,...quizItems.filter(x=>x[0]!==item[0]).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+ document.getElementById("options").innerHTML=pool.map(x=>
+ `<button onclick="answer(this,'${x[0]}','${item[0]}')">${x[2]} ${x[0]}</button>`
+ ).join("");
+ document.getElementById("feedback").textContent="";
+ document.getElementById("feedback").dataset.done="0";
+}
+function startQuiz(){
+ let n=document.getElementById("studentName").value.trim();
+ let c=document.getElementById("studentClass").value.trim();
+ if(!n||!c){alert("Please enter your name and class.");return;}
+ quizStarted=true;
+ document.getElementById("studentBadge").textContent="Learner: "+n+" | Class: "+c;
+ document.getElementById("quizSection").scrollIntoView({behavior:"smooth"});
+ renderQuestion();
+ speak("Good luck "+n+". Let's begin!");
+}
+function answer(btn,choice,correct){
+ if(!quizStarted){alert("Enter your name and class first.");return;}
+ if(document.getElementById("feedback").dataset.done==="1")return;
+ document.getElementById("feedback").dataset.done="1";
+ if(choice===correct){
+  score+=10;btn.classList.add("correct");
+  document.getElementById("feedback").textContent="🎉 Great job! +10 points";
+  speak("Great job! That's correct.");
+ }else{
+  btn.classList.add("wrong");
+  document.getElementById("feedback").textContent="Good try! Correct answer: "+correct;
+  speak("Good try. The correct answer is "+correct);
+ }
+ document.getElementById("score").textContent=score;
+}
+function nextQuestion(){
+ if(!quizStarted){alert("Enter your name and class first.");return;}
+ qIndex++;renderQuestion();
+}
+function resetQuiz(){
+ score=0;
+ document.getElementById("score").textContent=score;
+ if(quizStarted)buildQuiz();
+}
+function speakQuestion(){speak(document.getElementById("question").textContent);}
+showTopic("school");
+</script>
+</body>
+</html>
